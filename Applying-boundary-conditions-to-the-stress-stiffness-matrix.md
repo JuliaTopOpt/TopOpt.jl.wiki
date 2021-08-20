@@ -1,4 +1,4 @@
-When solving buckling constrained optimization, one common formulation is to enforce `K + c * Ksigma` to be positive definite for some load multiplier `c`. Another formulation is to define a function that outputs the maximum eigenvalue of the system:
+When solving buckling constrained optimization, one common formulation is to enforce `K + c * Ksigma` to be positive definite for some load multiplier `c > 1`. Another formulation is to define a function that outputs the maximum eigenvalue of the system:
 ```julia
 Ksigma * v = lambda * K * v
 ```
