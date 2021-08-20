@@ -14,7 +14,7 @@ In other words, the 0 eigenvalue's multiplicity was increased by 1. Since we are
 ```julia
 Ksigma * v = lambda * K * v
 ```
-the 0 eigenvalue is irrelevant. Now we know that all the other eigenvectors will be `K`-orthonormal to `e_i`, i.e. `v * K * e_i = v_i * K_ii = 0`. Since `K_ii` was assigned a positive value earlier, `v_i` is guaranteed to be 0 in any eigenvector associated with a non-zero eigenvalue! This is the intended behavior. Why you might ask? Great question! Keep reading.
+the 0 eigenvalue is irrelevant. Now we know that all the other eigenvectors will be `K`-orthonormal to `e_i`, i.e. `v' * K * e_i = v_i * K_ii = 0`. Since `K_ii` was assigned a positive value earlier, `v_i` is guaranteed to be 0 in any eigenvector associated with a non-zero eigenvalue! This is the intended behavior. Why you might ask? Great question! Keep reading.
 
 In buckling analysis, the buckling modes represent "perturbation" directions along which there is 0 energy change in the nonlinear strain model. However by definition if a degree of freedom is fixed to a value in a Dirichlet boundary condition, it is not allowed to change and is therefore irrelevant to the buckling analysis. This means that we need to ensure our eigenvector associated with the maximum eigenvalue doesn't have a non-zero value in `i`th element because that would violate our boundary conditions and would therefore not be a failure mode to the constrained system.
 
