@@ -1,6 +1,6 @@
 When solving buckling constrained optimization, one common formulation is to enforce `K + c * Ksigma` to be positive definite for some load multiplier `c > 1`. Another formulation is to define a function that outputs the maximum eigenvalue of the system:
 ```julia
-Ksigma * v = lambda * K * v
+-Ksigma * v = lambda * K * v
 ```
 and then use the constraint `1 / lambda >= c`.
 
@@ -8,11 +8,11 @@ and then use the constraint `1 / lambda >= c`.
 
 But what should be done with the `i`^th column and row of `Ksigma`??? Well, turns out the correct behavior in this case is to zero out the row and column WITHOUT assigning anything to the diagonal entry. Let's see why. If the `i`^th diagonal entry of `Ksigma` is 0, we can pull out an eigenvector there and then which is `i`^th basis vector `e_i` with 0 everywhere except at the `i`^th degree of freedom. It's obvious this is an eigenvector associated with the 0 eigenvalue because:
 ```julia
-Ksigma * e_i = 0 * K * e_i
+-Ksigma * e_i = 0 * K * e_i
 ```
 In other words, the 0 eigenvalue's multiplicity was increased by 1. Since we are only interested in the maximum eigenvalue of the system:
 ```julia
-Ksigma * v = lambda * K * v
+-Ksigma * v = lambda * K * v
 ```
 the 0 eigenvalue is irrelevant. Now we know that all the other eigenvectors will be `K`-orthonormal to `e_i`, i.e. `v' * K * e_i = v_i * K_ii = 0`. Since `K_ii` was assigned a positive value earlier, `v_i` is guaranteed to be 0 in any eigenvector associated with a non-zero eigenvalue! This is the intended behavior. Why you might ask? Great question! Keep reading.
 
